@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checklist PRESTO</title>
+
+<style>
+body{font-family:Arial;background:#f5f5f5;margin:0}
+.container{max-width:1050px;margin:20px auto;background:#fff;
+padding:18px 20px 40px;border-radius:14px}
+.section{border:1px solid #ddd;border-radius:10px;padding:10px;margin:12px 0}
+h1{text-align:center}
+h3{margin:6px 0}
+label{display:block;margin:4px 0}
+textarea{width:100%;min-height:80px}
+button{padding:10px 20px;background:#0d6efd;color:white;border:0;border-radius:8px;font-size:15px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>CHECKLIST DIARIO DE CALIDAD E INOCUIDAD</h1>
+<p style="text-align:center;">UNIDADES MÓVILES DE TRANSPORTE – PRESTO</p>
+
+<form id="formChecklist">
+
+<div class="section">
+<h3>Responsable de llenado</h3>
+<label>Chofer de la unidad: <input name="chofer" required></label>
+</div>
+
+<div class="section">
+<h3>1. IDENTIFICACIÓN</h3>
+<label>Fecha: <input type="date" name="fecha" required></label>
+<label>Hora: <input type="time" name="hora" required></label>
+<label>Placa de la unidad: <input name="placa" required></label>
+<label>Ruta (Planta / Tienda): <input name="ruta" required></label>
+<label>Firma: <input name="firma"></label>
+</div>
+
+<div class="section">
+<h3>2. REVISIÓN ANTES DE LA CARGA (PLANTA)</h3>
+
+<strong>A. Sistema de Refrigeración y Cadena de Frío</strong>
+<div class="grid">
+<label><input type="checkbox" name="a1"> Sistema de refrigeración operativo</label>
+<label><input type="checkbox" name="a2"> Termómetro limpio</label>
+<label><input type="checkbox" name="a3"> Sin goteos / óxido / escarcha</label>
+<label><input type="checkbox" name="a4"> Cortinas térmicas íntegras</label>
+</div>
+
+<strong>B. Condiciones del Vehículo</strong>
+<div class="grid">
+<label><input type="checkbox" name="b1"> Piso / paredes / techo limpios</label>
+<label><input type="checkbox" name="b2"> Sin olores extraños</label>
+<label><input type="checkbox" name="b3"> Sin cuerpos extraños</label>
+<label><input type="checkbox" name="b4"> Sin plagas o indicios</label>
+</div>
+
+<strong>C. Equipos y Utensilios</strong>
+<div class="grid">
+<label><input type="checkbox" name="c1"> Jabas limpias</label>
+<label><input type="checkbox" name="c2"> Carros sin óxido</label>
+<label><input type="checkbox" name="c3"> Productos no en contacto con el piso</label>
+</div>
+</div>
+
+<div class="section">
+<h3>3. CARGA DE PRODUCTOS</h3>
+<div class="grid">
+<label><input type="checkbox" name="d1"> Productos íntegros</label>
+<label><input type="checkbox" name="d2"> Estiba ordenada</label>
+<label><input type="checkbox" name="d3"> Sin contaminación cruzada</label>
+<label><input type="checkbox" name="d4"> Puertas cerradas inmediatamente</label>
+<label><input type="checkbox" name="d5"> Sistema de frío encendido</label>
+</div>
+</div>
+
+<div class="section">
+<h3>4. DURANTE EL TRANSPORTE</h3>
+<div class="grid">
+<label><input type="checkbox" name="e1"> Refrigeración encendida</label>
+<label><input type="checkbox" name="e2"> Temperatura entre 0–6 °C</label>
+<label><input type="checkbox" name="e3"> No abrir innecesariamente</label>
+<label><input type="checkbox" name="e4"> Sin objetos ajenos</label>
+<label><input type="checkbox" name="e5"> No consumo de alimentos dentro</label>
+</div>
+</div>
+
+<div class="section">
+<h3>5. DESCARGA EN TIENDA</h3>
+<div class="grid">
+<label><input type="checkbox" name="f1"> Temperatura verificada al llegar</label>
+<label><input type="checkbox" name="f2"> Productos íntegros</label>
+<label><input type="checkbox" name="f3"> Descarga rápida</label>
+<label><input type="checkbox" name="f4"> Uso correcto de jabas</label>
+<label><input type="checkbox" name="f5"> Zona limpia</label>
+<label><input type="checkbox" name="f6"> Retorno ordenado</label>
+</div>
+</div>
+
+<div class="section">
+<h3>6. HIGIENE Y PRESENTACIÓN DEL CHOFER</h3>
+<div class="grid">
+<label><input type="checkbox" name="g1"> Uniforme limpio</label>
+<label><input type="checkbox" name="g2"> Manos limpias</label>
+<label><input type="checkbox" name="g3"> Uso de EPP</label>
+<label><input type="checkbox" name="g4"> Sin joyas</label>
+<label><input type="checkbox" name="g5"> Sin heridas expuestas</label>
+</div>
+</div>
+
+<div class="section">
+<h3>7. OBSERVACIONES / INCIDENCIAS</h3>
+<textarea name="obs"></textarea>
+</div>
+
+<div class="section">
+<h3>8. CIERRE DE JORNADA</h3>
+<div class="grid">
+<label><input type="checkbox" name="i1"> Unidad descargada</label>
+<label><input type="checkbox" name="i2"> Limpieza realizada</label>
+<label><input type="checkbox" name="i3"> Registros completos</label>
+<label><input type="checkbox" name="i4"> Unidad lista</label>
+</div>
+
+<label>Firma del chofer: <input name="firma_final"></label>
+</div>
+
+<button type="submit">Enviar checklist</button>
+<p id="msg"></p>
+
+</form>
+</div>
+
+<script>
+const form = document.getElementById("formChecklist");
+const msg  = document.getElementById("msg");
+
+// TU WEBAPP ACTIVO
+const API_URL = "https://script.google.com/macros/s/AKfycbzQFFdpJ2_EOlqj3oBp3yQmRU2QcK3grB_7WVwZmv6G4wRwfGrFONg4MgfK9weX6Q-2/exec";
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  msg.innerText = "Enviando checklist...";
+
+  // Convertir formulario a objeto
+  const formDataObj = {};
+  const formData = new FormData(form);
+
+  formData.forEach((value, key) => {
+    if (value === "on") formDataObj[key] = true;
+    else formDataObj[key] = value;
+  });
+
+  const data = { form: formDataObj };
+
+  const sendData = new FormData();
+  sendData.append("data", JSON.stringify(data));
+
+  try {
+    await fetch(API_URL, {
+      method: "POST",
+      body: sendData
+    });
+
+    msg.innerText = "Checklist enviado con PDF ✔️";
+    form.reset();
+
+  } catch (err) {
+    msg.innerText = "Error al enviar";
+    console.log(err);
+  }
+});
+</script>
+
+</body>
+</html>
